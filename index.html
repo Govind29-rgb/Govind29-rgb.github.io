@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Govind Parthasarathy | Agentic AI and Security</title>
+<meta name="description" content="Govind Parthasarathy builds and evaluates agentic AI systems with a focus on security and reliability. STEM task author, Terminal-Bench-Science task creator and C++ competitive programmer.">
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f6f8fa;
+    --border: #d8dee4;
+    --text: #1f2328;
+    --muted: #59636e;
+    --accent: #0969da;
+    --accent-text: #ffffff;
+    --chip: #ddf4ff;
+    --chip-text: #0550ae;
+    --track: #e6eaee;
+    --c1: #0969da;
+    --c2: #1a7f64;
+    --c3: #b35900;
+    --c4: #8250df;
+    --c5: #cf222e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0d1117;
+      --surface: #161b22;
+      --border: #30363d;
+      --text: #e6edf3;
+      --muted: #9198a1;
+      --accent: #4493f8;
+      --accent-text: #0d1117;
+      --chip: #121d2f;
+      --chip-text: #79c0ff;
+      --track: #262c36;
+      --c1: #4493f8;
+      --c2: #3fb98f;
+      --c3: #e3a03b;
+      --c4: #b083f0;
+      --c5: #ff7b72;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; line-height: 1.6; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  main { overflow-x: clip; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .92em; background: var(--chip); color: var(--chip-text); padding: 1px 6px; border-radius: 6px; }
+
+  header.nav { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--border); }
+  header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 56px; }
+  .brand { font-weight: 700; color: var(--text); }
+  nav a { margin-left: 20px; color: var(--muted); font-size: 15px; }
+  nav a:hover { color: var(--text); text-decoration: none; }
+
+  .hero { padding: 88px 0 64px; position: relative; isolation: isolate; }
+  .hero::before { content: ""; position: absolute; top: -30px; right: -60px; width: 440px; height: 440px; background: radial-gradient(circle, var(--c4) 0, transparent 65%); opacity: .2; filter: blur(24px); z-index: -1; pointer-events: none; }
+  .hero::after { content: ""; position: absolute; top: 120px; right: 220px; width: 300px; height: 300px; background: radial-gradient(circle, var(--c1) 0, transparent 65%); opacity: .18; filter: blur(24px); z-index: -1; pointer-events: none; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 15px; margin: 0 0 12px; }
+  h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; }
+  h1 .grad { background: linear-gradient(90deg, var(--c1), var(--c4)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .typed { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: clamp(16px, 2.2vw, 20px); color: var(--accent); margin: 0 0 18px; min-height: 1.6em; }
+  .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--accent); margin-left: 3px; vertical-align: text-bottom; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .lead { font-size: clamp(18px, 2.4vw, 22px); color: var(--muted); max-width: 700px; margin: 0 0 22px; }
+  .roles { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+  .role { font-size: 13px; font-weight: 600; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); }
+  .role.r1 { color: var(--c1); } .role.r2 { color: var(--c5); } .role.r3 { color: var(--c4); } .role.r4 { color: var(--c3); } .role.r5 { color: var(--c2); } .role.r6 { color: var(--muted); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 10px 18px; border-radius: 8px; font-weight: 600; font-size: 15px; border: 1px solid var(--border); color: var(--text); background: var(--surface); }
+  .btn:hover { text-decoration: none; border-color: var(--accent); }
+  .btn.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+  section { padding: 56px 0; border-top: 1px solid var(--border); }
+  h2 { font-size: 28px; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 32px; }
+  .group { font-size: 18px; margin: 0 0 16px; }
+  .group.second { margin-top: 40px; }
+
+  .about { display: grid; grid-template-columns: 1.4fr 1fr; gap: 40px; }
+  .facts { list-style: none; margin: 0; padding: 0; }
+  .facts li { padding: 12px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; gap: 16px; }
+  .facts li:last-child { border-bottom: 0; }
+  .facts span:first-child { color: var(--muted); flex: none; }
+  .facts span:last-child { text-align: right; }
+
+  .timeline { position: relative; margin-left: 8px; padding-left: 28px; border-left: 2px solid var(--border); }
+  .job { position: relative; margin-bottom: 36px; }
+  .job:last-child { margin-bottom: 0; }
+  .job::before { content: ""; position: absolute; left: -37px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); }
+  .job.j2::before { border-color: var(--c4); }
+  .job.j3::before { border-color: var(--c3); }
+  .job.j4::before { border-color: var(--c2); }
+  .job .when { font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; }
+  .job h3 { margin: 2px 0 2px; font-size: 20px; }
+  .job .org { color: var(--muted); margin: 0 0 12px; }
+  .job ul { margin: 0; padding-left: 20px; }
+  .job li { margin-bottom: 8px; font-size: 15.5px; }
+  .job li b { color: var(--text); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 20px; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; display: flex; flex-direction: column; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
+  .card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: 0 10px 28px rgba(68, 147, 248, .15); }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card p { margin: 0 0 16px; color: var(--muted); font-size: 15px; flex: 1; }
+  .tag { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; margin-bottom: 8px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+  .chip { background: var(--chip); color: var(--chip-text); font-size: 12.5px; padding: 3px 10px; border-radius: 999px; font-weight: 500; }
+  .chip.hl { background: var(--accent); color: var(--accent-text); font-weight: 700; }
+  .links a { font-weight: 600; font-size: 14px; margin-right: 16px; }
+  .grid.small .card p { margin-bottom: 0; }
+
+  .panels { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
+  .panels.even { grid-template-columns: 1fr 1fr; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+  .panel h3 { margin: 0 0 4px; font-size: 18px; }
+  .panel .note { margin: 0 0 20px; color: var(--muted); font-size: 14px; }
+  .panel ul, .panel ol { margin: 0; padding-left: 20px; }
+  .panel li { margin-bottom: 10px; font-size: 15.5px; }
+  .panel li b { color: var(--text); }
+  .bar-row { margin-bottom: 14px; }
+  .bar-head { display: flex; justify-content: space-between; font-size: 14.5px; margin-bottom: 5px; gap: 12px; }
+  .bar-head span:last-child { color: var(--muted); font-variant-numeric: tabular-nums; flex: none; }
+  .track { height: 12px; background: var(--track); border-radius: 999px; overflow: hidden; }
+  .fill { height: 100%; width: 0; background: var(--accent); border-radius: 999px; transition: width .9s ease; }
+  .takeaway { margin: 18px 0 0; padding-top: 14px; border-top: 1px solid var(--border); font-size: 14.5px; }
+  .takeaway b { color: var(--accent); }
+
+  .skillgroups { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+  .skillgroups h3 { font-size: 15px; color: var(--muted); font-weight: 600; margin: 0 0 10px; text-transform: uppercase; letter-spacing: .04em; }
+  .skillgroups .chips { margin-bottom: 0; }
+
+  .contact { text-align: center; }
+  .contact .lead { margin-left: auto; margin-right: auto; }
+  .contact .cta { justify-content: center; }
+  footer { padding: 28px 0 48px; color: var(--muted); font-size: 14px; text-align: center; border-top: 1px solid var(--border); }
+
+  @media (max-width: 720px) {
+    .about, .panels, .panels.even { grid-template-columns: 1fr !important; gap: 24px; }
+    nav a { margin-left: 12px; font-size: 14px; }
+    .hero { padding: 56px 0 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .fill { transition: none; }
+    .caret { animation: none; }
+    .card:hover { transform: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Govind P.</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#evidence">Evidence</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+    <div class="hero">
+      <p class="eyebrow">Agentic AI · AI Security · STEM Task Author</p>
+      <h1><span class="grad">Govind</span> Parthasarathy</h1>
+      <p class="typed" aria-live="off"><span id="typed"></span><span class="caret"></span></p>
+      <p class="lead">I build and evaluate agentic AI systems, and test them for security and reliability.</p>
+      <div class="roles">
+        <span class="role r1">Agentic AI</span>
+        <span class="role r2">AI Agent Security</span>
+        <span class="role r3">STEM Task Author</span>
+        <span class="role r4">Task Creator · Terminal-Bench-Science</span>
+        <span class="role r5">Benchmark Design</span>
+        <span class="role r1">C++ · Primary language</span>
+        <span class="role r4">LeetCode Knight</span>
+        <span class="role r6">Student · NSUT '27</span>
+      </div>
+      <div class="cta">
+        <a class="btn primary" href="#projects">See my work</a>
+        <a class="btn" href="https://github.com/Govind29-rgb">GitHub</a>
+        <a class="btn" id="li-link" href="#contact">LinkedIn</a>
+      </div>
+    </div>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <h2>About</h2>
+      <p class="sub">What I work on.</p>
+      <div class="about">
+        <div>
+          <p>I build and evaluate LLM-based agents and agentic workflows, with a focus on security and reliability: prompt injection, tool misuse, PII leakage, fault injection and benchmark design.</p>
+          <p>I also have a background in deep learning and computer vision, and strong algorithmic foundations in C++. I like to ground ideas in the underlying mathematics, then prove them out in practical systems.</p>
+          <p>I am a Computer Science student at NSUT (Class of 2027), an open-source contributor and an invited speaker.</p>
+        </div>
+        <ul class="facts">
+          <li><span>Focus</span><span>Agentic AI and security</span></li>
+          <li><span>Benchmarks</span><span>STEM tasks, Terminal-Bench-Science</span></li>
+          <li><span>Education</span><span>B.Tech CS, NSUT · CGPA 8.35 / 10</span></li>
+          <li><span>Problem solving</span><span>LeetCode Knight, C++</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="sub">Agentic AI first, then security, fine-tuning and the rest.</p>
+      <div class="timeline">
+
+        <div class="job">
+          <div class="when">Agentic AI</div>
+          <h3>Agents and RAG</h3>
+          <ul>
+            <li>Building tool-calling agents with multi-step workflows, memory and step guards, plus RAG pipelines for question answering over documents and research papers. They run on local or hosted models through config. <a href="https://github.com/Govind29-rgb/AI_Assistant_AND_RAG">Agent code</a> · <a href="https://github.com/Govind29-rgb/Rag_for_research_papers">RAG code</a></li>
+          </ul>
+        </div>
+
+        <div class="job j2">
+          <div class="when">Security</div>
+          <h3>Security of agentic AI</h3>
+          <ul>
+            <li>Testing agents for prompt injection, tool misuse and PII leakage with trace-based checks (<a href="https://github.com/Govind29-rgb/agentest">agentest</a>), grounded in the OWASP Agentic Top 10 and NIST AI RMF.</li>
+            <li>Led a mutation-testing study of 110 agent tests across 8 reproduced agents to show which checks actually catch planted faults.</li>
+          </ul>
+        </div>
+
+        <div class="job j3">
+          <div class="when">Models</div>
+          <h3>Fine-tuning techniques</h3>
+          <ul>
+            <li>Exploring how large models are adapted, including full fine-tuning, LoRA, QLoRA, adapters, prompt tuning and NOLA, and how they compare.</li>
+          </ul>
+        </div>
+
+        <div class="job j4">
+          <div class="when">Benchmarks</div>
+          <h3>Task creator, Terminal-Bench-Science</h3>
+          <ul>
+            <li>Co-authored a physics task for AI agents with 31 planted defects, a 620-test verifier and an anti-reward-hacking sandbox (<a href="https://github.com/harbor-framework/terminal-bench-science/pull/2068">PR #2068</a>). Delivered 4 paid STEM evaluation tasks to a client.</li>
+          </ul>
+        </div>
+
+        <div class="job">
+          <div class="when">Vision</div>
+          <h3>Vision and deep learning</h3>
+          <ul>
+            <li>Built a ViT from scratch (89% accuracy, 0.5% loss after quantization against 7% for CNNs), trained ResNet50 and VGG16 on 50K+ images (95%), and built a YOLOv8 proctoring system running at 30+ FPS in under 15 ms.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="approach">
+    <div class="wrap">
+      <h2>Focus and approach</h2>
+      <p class="sub">What I work on, and how I build benchmark tasks.</p>
+      <div class="panels" style="grid-template-columns: 1fr 1.3fr;">
+        <div class="panel">
+          <h3>What I work on</h3>
+          <p class="note">In order of focus.</p>
+          <ul>
+            <li><b>Agentic AI:</b> tool-calling agents and multi-step workflows</li>
+            <li><b>AI agent security:</b> prompt injection, tool misuse, PII leakage, agents that fail safely</li>
+            <li><b>Agent evaluation:</b> evals, fault injection, benchmark design</li>
+            <li><b>RAG and LLMs:</b> retrieval pipelines and fine-tuning techniques</li>
+            <li><b>Beyond agents:</b> Vision Transformers, quantization, computer vision</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h3>How I build benchmark tasks</h3>
+          <p class="note">The process behind my Terminal-Bench-Science task.</p>
+          <ol>
+            <li><b>Start from an approved proposal.</b> Agree what the task tests before writing code.</li>
+            <li><b>Ship a package that runs but is subtly wrong.</b> Plant defects so the agent must repair the logic, not a crash.</li>
+            <li><b>Test the shape of the answer, not just its digits.</b> Closed-form checks that no prefactor can fake.</li>
+            <li><b>Prove the verifier is fair.</b> Independent alternative implementations must score the same as the reference.</li>
+            <li><b>Remove hints mechanically.</b> Check every docstring formula against the instruction.</li>
+            <li><b>Measure baselines, then run strong models.</b> Doing nothing, or only re-running the pipeline, earns no credit.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <h2>Featured projects</h2>
+      <p class="sub">Agentic AI and security first, then the rest.</p>
+
+      <h3 class="group">Agentic AI and security</h3>
+      <div class="grid">
+        <article class="card">
+          <div class="tag" style="color:var(--c4)">Benchmark design</div>
+          <h3>Terminal-Bench-Science physics task</h3>
+          <p>A benchmark task for AI agents: 31 planted defects across 9 modules, a 620-test verifier, binary reward and an anti-reward-hacking sandbox.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Pytest</span><span class="chip">Docker</span></div>
+          <div class="links"><a href="https://github.com/harbor-framework/terminal-bench-science/pull/2068">Pull request</a></div>
+        </article>
+        <article class="card">
+          <div class="tag" style="color:var(--c5)">Agent security</div>
+          <h3>AI agent security testing</h3>
+          <p>Trace-based checks for prompt injection, tool misuse and PII leakage, grounded in the OWASP Agentic Top 10 and NIST AI RMF.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">agentest</span><span class="chip">Prompt injection</span></div>
+          <div class="links"><a href="https://github.com/Govind29-rgb/agentest">agentest</a></div>
+        </article>
+        <article class="card">
+          <div class="tag" style="color:var(--c3)">Agent evaluation</div>
+          <h3>Agent mutation-testing study</h3>
+          <p>Which agent tests catch planted faults? 110 tests, 8 reproduced agents, kill-rate and mutation-score metrics.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Fault injection</span><span class="chip">Agent evals</span></div>
+        </article>
+        <article class="card">
+          <div class="tag" style="color:var(--c1)">Agentic AI</div>
+          <h3>LLM Tool-Calling Agent</h3>
+          <p>Function-calling loop with JSON-schema tools, a MAX_STEPS guard and error handling. Switches between local Ollama and hosted models through config.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Ollama</span><span class="chip">Function calling</span></div>
+          <div class="links"><a href="https://github.com/Govind29-rgb/AI_Assistant_AND_RAG">Code</a></div>
+        </article>
+      </div>
+
+      <h3 class="group second">Beyond agents</h3>
+      <div class="grid">
+        <article class="card">
+          <div class="tag" style="color:var(--c2)">Deep learning</div>
+          <h3>ViT vs CNN</h3>
+          <p>A Vision Transformer against a CNN on 5K+ images (100% vs 93% accuracy), with attention maps. Presented to 100+ engineers.</p>
+          <div class="chips"><span class="chip">PyTorch</span><span class="chip">Computer vision</span></div>
+          <div class="links"><a href="https://github.com/Govind29-rgb/Analysis-between-the-performance-of-transformer-and-cnn">Code</a></div>
+        </article>
+        <article class="card">
+          <div class="tag" style="color:var(--c2)">Edge deployment</div>
+          <h3>Quantized ViT for edge</h3>
+          <p>ViT built from scratch (89% accuracy), with 0.5% accuracy loss after quantization against 7% for CNNs.</p>
+          <div class="chips"><span class="chip">PyTorch</span><span class="chip">Grad-CAM</span><span class="chip">Quantization</span></div>
+        </article>
+        <article class="card">
+          <div class="tag" style="color:var(--c3)">Computer vision</div>
+          <h3>Real-time proctoring</h3>
+          <p>Air-gapped assessment proctoring that flags violations at 30+ FPS with under 15 ms inference latency.</p>
+          <div class="chips"><span class="chip">OpenCV</span><span class="chip">YOLOv8</span></div>
+        </article>
+        <article class="card">
+          <div class="tag" style="color:var(--c1)">Retrieval</div>
+          <h3>RAG for Research Papers</h3>
+          <p>Retrieval pipeline for answering questions over research papers.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">RAG</span><span class="chip">LLM</span></div>
+          <div class="links"><a href="https://github.com/Govind29-rgb/Rag_for_research_papers">Code</a></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="evidence">
+    <div class="wrap">
+      <h2>Evidence in numbers</h2>
+      <p class="sub">Every figure here comes from my own work, not a self-rating.</p>
+      <div class="panels even" id="charts"></div>
+    </div>
+  </section>
+
+  <section id="finetuning">
+    <div class="wrap">
+      <h2>Fine-tuning techniques</h2>
+      <p class="sub">Exploring the main ways to adapt large models.</p>
+      <div class="grid small">
+        <article class="card"><div class="tag" style="color:var(--c3)">Full</div><h3>Full fine-tuning</h3><p>Update all weights, strongest but most expensive.</p></article>
+        <article class="card"><div class="tag" style="color:var(--c1)">Low-rank</div><h3>LoRA</h3><p>Train small low-rank add-on matrices instead of the whole model.</p></article>
+        <article class="card"><div class="tag" style="color:var(--c1)">Low-rank</div><h3>QLoRA</h3><p>LoRA on a 4-bit quantized model, for much lower memory.</p></article>
+        <article class="card"><div class="tag" style="color:var(--c2)">Modules</div><h3>Adapters</h3><p>Small trainable layers added inside the model.</p></article>
+        <article class="card"><div class="tag" style="color:var(--c2)">Prompts</div><h3>Prompt and prefix tuning</h3><p>Learn soft prompts while the model stays frozen.</p></article>
+        <article class="card"><div class="tag" style="color:var(--c4)">Low-rank</div><h3>NOLA</h3><p>A more parameter-efficient take on LoRA.</p></article>
+        <article class="card"><div class="tag" style="color:var(--c3)">Alignment</div><h3>Supervised fine-tuning</h3><p>Train on example inputs and outputs.</p></article>
+        <article class="card"><div class="tag" style="color:var(--c3)">Alignment</div><h3>Preference tuning (RLHF, DPO)</h3><p>Align the model with preferred answers.</p></article>
+      </div>
+      <p style="margin-top:24px;color:var(--muted)"><b style="color:var(--text)">Fine-tuning or RAG?</b> Use RAG when knowledge changes or answers need sources. Fine-tune for behavior, format, tone and tool use. Many systems combine both.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="sub">Grouped by what I use them for.</p>
+      <div class="skillgroups">
+        <div>
+          <h3>Agentic AI and security</h3>
+          <div class="chips"><span class="chip">Agentic workflows</span><span class="chip">Function calling</span><span class="chip">Multi-agent systems</span><span class="chip">Prompt-injection testing</span><span class="chip">Mutation testing</span><span class="chip">Agent evals</span><span class="chip">Benchmark design</span></div>
+        </div>
+        <div>
+          <h3>Languages</h3>
+          <div class="chips"><span class="chip hl">C++ (primary)</span><span class="chip">Python</span><span class="chip">SQL</span></div>
+        </div>
+        <div>
+          <h3>Algorithms</h3>
+          <div class="chips"><span class="chip">Dynamic programming</span><span class="chip">Union-Find</span><span class="chip">Divide and conquer</span><span class="chip">Greedy</span><span class="chip">Hash tables</span></div>
+        </div>
+        <div>
+          <h3>ML and vision</h3>
+          <div class="chips"><span class="chip">PyTorch</span><span class="chip">TensorFlow</span><span class="chip">Vision Transformers</span><span class="chip">YOLOv8</span><span class="chip">OpenCV</span><span class="chip">Quantization</span><span class="chip">Grad-CAM</span><span class="chip">Adversarial robustness</span></div>
+        </div>
+        <div>
+          <h3>LLM stack</h3>
+          <div class="chips"><span class="chip">LangChain</span><span class="chip">LangGraph</span><span class="chip">CrewAI</span><span class="chip">Ollama</span><span class="chip">Hugging Face</span><span class="chip">RAG</span><span class="chip">LoRA and NOLA</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <h2>Get in touch</h2>
+      <p class="lead">If you are building or securing AI agents, I would like to hear about it.</p>
+      <div class="cta">
+        <a class="btn primary" id="mail-link" href="#">Email me</a>
+        <a class="btn" id="li-link-2" href="#">LinkedIn</a>
+        <a class="btn" id="lc-link" href="#">LeetCode</a>
+        <a class="btn" href="https://github.com/Govind29-rgb">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">Govind Parthasarathy</div>
+</footer>
+
+<script>
+  // ---- Edit this block ----------------------------------------------
+  const CONFIG = {
+    linkedin: "https://www.linkedin.com/in/govind-p-03a76a2a6/",
+    email: "govindparthasarathy727@gmail.com",
+    leetcode: "https://leetcode.com/u/govind_p29/"
+  };
+
+  // Every figure comes from my own work (resume, PR and LeetCode profile).
+  const CHARTS = [
+    {
+      title: "Quantization: accuracy lost",
+      note: "Lower is better.",
+      max: 7,
+      rows: [
+        { name: "ViT I built from scratch", value: 0.5, label: "0.5%", color: "var(--c2)" },
+        { name: "CNN", value: 7, label: "7%", color: "var(--muted)" }
+      ],
+      takeaway: "<b>14x</b> smaller accuracy loss than CNNs after quantization, which is what makes edge deployment viable."
+    },
+    {
+      title: "My benchmark task: tests passed",
+      note: "Out of 620 tests.",
+      max: 620,
+      rows: [
+        { name: "Does nothing", value: 113, label: "113", color: "var(--muted)" },
+        { name: "Re-runs the shipped pipeline", value: 119, label: "119", color: "var(--muted)" },
+        { name: "Full repair", value: 620, label: "620", color: "var(--c4)" }
+      ],
+      takeaway: "Shortcut agents pass <b>under 20%</b> of the tests and earn no credit. Only a real repair does."
+    },
+    {
+      title: "LeetCode: solved by language",
+      note: "Problems solved.",
+      max: 709,
+      rows: [
+        { name: "C++", value: 709, label: "700+", color: "var(--c1)" },
+        { name: "SQL (MySQL)", value: 30, label: "30", color: "var(--muted)" },
+        { name: "Python", value: 5, label: "5", color: "var(--muted)" }
+      ],
+      takeaway: "<b>C++ is my primary language</b>, backed by a Knight rating."
+    },
+    {
+      title: "LeetCode: strongest topics",
+      note: "Problems solved.",
+      max: 151,
+      rows: [
+        { name: "Dynamic programming", value: 151, label: "150+", color: "var(--c3)" },
+        { name: "Hash tables", value: 150, label: "150", color: "var(--c3)" },
+        { name: "Math", value: 123, label: "120+", color: "var(--c3)" },
+        { name: "Greedy", value: 78, label: "75+", color: "var(--c3)" },
+        { name: "Union-Find", value: 27, label: "25+", color: "var(--c3)" },
+        { name: "Divide and conquer", value: 22, label: "20+", color: "var(--c3)" }
+      ],
+      takeaway: "Over <b>70%</b> of what I solve is Medium or Hard, led by dynamic programming."
+    }
+  ];
+  // -------------------------------------------------------------------
+
+  function setLink(id, href) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (!href || href.indexOf("LINKEDIN_URL") !== -1 || href.indexOf("EMAIL_ADDRESS") !== -1) { el.style.display = "none"; return; }
+    el.setAttribute("href", href);
+  }
+  setLink("li-link", CONFIG.linkedin);
+  setLink("li-link-2", CONFIG.linkedin);
+  setLink("mail-link", "mailto:" + CONFIG.email);
+  setLink("lc-link", CONFIG.leetcode);
+
+  // Evidence charts
+  var host = document.getElementById("charts");
+  CHARTS.forEach(function (c) {
+    var panel = document.createElement("div");
+    panel.className = "panel";
+    var html = '<h3>' + c.title + '</h3><p class="note">' + c.note + '</p>';
+    c.rows.forEach(function (r) {
+      var w = Math.max(r.value / c.max * 100, 2).toFixed(1);
+      html += '<div class="bar-row"><div class="bar-head"><span>' + r.name + '</span><span>' + r.label + '</span></div>' +
+        '<div class="track" role="img" aria-label="' + r.name + ': ' + r.label + '"><div class="fill" data-w="' + w + '" style="background:' + r.color + '"></div></div></div>';
+    });
+    html += '<p class="takeaway">' + c.takeaway + '</p>';
+    panel.innerHTML = html;
+    host.appendChild(panel);
+  });
+
+  // Typing effect in the hero
+  (function () {
+    var lines = [
+      "I build and evaluate agentic AI systems",
+      "I test AI agents for prompt injection and tool misuse",
+      "I author benchmarks for Terminal-Bench-Science",
+      "C++ competitive programmer | LeetCode Knight"
+    ];
+    var out = document.getElementById("typed");
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) { out.textContent = lines[0]; return; }
+    var li = 0, ci = 0, deleting = false;
+    function tick() {
+      var text = lines[li];
+      out.textContent = text.slice(0, ci);
+      var delay = deleting ? 28 : 55;
+      if (!deleting && ci === text.length) { deleting = true; delay = 1600; }
+      else if (deleting && ci === 0) { deleting = false; li = (li + 1) % lines.length; delay = 350; }
+      ci += deleting ? -1 : 1;
+      setTimeout(tick, delay);
+    }
+    tick();
+  })();
+
+  // Animate bars in once visible
+  function reveal() {
+    document.querySelectorAll(".fill").forEach(function (el) { el.style.width = el.getAttribute("data-w") + "%"; });
+  }
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (entries.some(function (e) { return e.isIntersecting; })) { reveal(); io.disconnect(); }
+    }, { threshold: 0.15 });
+    io.observe(document.getElementById("evidence"));
+  } else { reveal(); }
+</script>
+</body>
+</html>
